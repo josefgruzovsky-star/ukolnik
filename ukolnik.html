@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Úkolník – Josef</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: #e2e0d8;
+  --text: #1a1917;
+  --text2: #6b6860;
+  --text3: #9e9c95;
+  --red: #d94040;
+  --red-bg: #fdf0f0;
+  --amber: #c07a10;
+  --amber-bg: #fdf5e6;
+  --green: #4a7c3f;
+  --green-bg: #eef5ec;
+  --blue: #2563a8;
+  --blue-bg: #eef4fc;
+  --accent: #1a1917;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 1px 8px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.main { display: flex; flex-direction: column; max-width: 860px; padding: 32px 40px; }
+
+/* Sidebar */
+.logo { padding: 0 20px 24px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.logo-title { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.logo-sub { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: 'DM Mono', monospace; }
+.nav-section { padding: 0 12px; margin-bottom: 8px; }
+.nav-label { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: .1em; padding: 0 8px; margin-bottom: 4px; }
+.nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); border: none; background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text2); text-align: left; transition: all .15s; }
+.nav-btn:hover { background: var(--surface2); color: var(--text); }
+.nav-btn.active { background: var(--accent); color: #fff; }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.nav-count { margin-left: auto; font-size: 11px; font-family: 'DM Mono', monospace; opacity: .7; }
+.sidebar-footer { margin-top: auto; padding: 16px 20px 0; border-top: 1px solid var(--border); }
+.gcal-btn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text2); width: 100%; transition: all .15s; }
+.gcal-btn:hover { border-color: var(--blue); color: var(--blue); }
+.gcal-btn.connected { border-color: var(--green); color: var(--green); background: var(--green-bg); }
+.gcal-status { font-size: 10px; color: var(--text3); margin-top: 6px; text-align: center; }
+
+/* Topbar */
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.view-title { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.btn-new { display: flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: var(--radius-sm); border: none; background: var(--accent); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity .15s; }
+.btn-new:hover { opacity: .85; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.stat-n { font-size: 26px; font-weight: 600; font-family: 'DM Mono', monospace; letter-spacing: -.02em; }
+.stat-l { font-size: 11px; color: var(--text3); margin-top: 2px; font-weight: 500; letter-spacing: .02em; }
+
+/* Filters */
+.filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-chip { padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; color: var(--text2); cursor: pointer; transition: all .15s; font-family: 'DM Sans', sans-serif; }
+.filter-chip:hover { border-color: var(--text3); }
+.filter-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.search-input { margin-left: auto; padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text); background: var(--surface); outline: none; width: 180px; }
+.search-input:focus { border-color: var(--text3); }
+
+/* Section */
+.section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; margin-top: 20px; }
+.section-head:first-of-type { margin-top: 0; }
+.section-label { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: .07em; }
+.section-line { flex: 1; height: 1px; background: var(--border); }
+
+/* Task card */
+.task-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 6px; cursor: pointer; transition: all .15s; position: relative; }
+.task-card:hover { box-shadow: var(--shadow); border-color: #ccc; }
+.task-card.done { opacity: .55; }
+.task-card.done .task-title { text-decoration: line-through; }
+.pri-bar { width: 3px; border-radius: 2px; align-self: stretch; flex-shrink: 0; min-height: 18px; }
+.check { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--border); flex-shrink: 0; margin-top: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: all .15s; }
+.check:hover { border-color: var(--green); }
+.check.checked { background: var(--green); border-color: var(--green); color: #fff; }
+.task-body { flex: 1; min-width: 0; }
+.task-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.task-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-gray { background: var(--surface2); color: var(--text2); }
+.task-date { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.task-note { font-size: 11px; color: var(--text3); margin-top: 3px; }
+.task-actions { display: flex; gap: 4px; opacity: 0; transition: opacity .15s; }
+.task-card:hover .task-actions { opacity: 1; }
+.task-icon-btn { width: 26px; height: 26px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text3); transition: all .15s; }
+.task-icon-btn:hover { border-color: var(--text3); color: var(--text); }
+.gcal-badge { font-size: 9px; color: var(--blue); font-family: 'DM Mono', monospace; opacity: .7; }
+.empty { text-align: center; padding: 40px 0; color: var(--text3); font-size: 13px; }
+
+/* Modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; z-index: 200; backdrop-filter: blur(2px); }
+.modal { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 24px; width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+.modal-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+.field { margin-bottom: 14px; }
+.field-label { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: .06em; margin-bottom: 5px; }
+.field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); background: var(--surface); outline: none; transition: border-color .15s; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 70px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.btn-cancel { padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: none; font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; color: var(--text2); }
+.btn-save { padding: 8px 18px; border-radius: var(--radius-sm); border: none; background: var(--accent); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; }
+.gcal-note { font-size: 11px; color: var(--blue); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; z-index: 999; animation: fadeIn .2s ease; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Google auth */
+.gcal-setup { background: var(--blue-bg); border: 1px solid #c3d8f5; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; }
+.gcal-setup-title { font-size: 13px; font-weight: 600; color: var(--blue); margin-bottom: 6px; }
+.gcal-setup-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.gcal-setup input { margin-top: 8px; width: 100%; padding: 7px 10px; border: 1px solid #c3d8f5; border-radius: var(--radius-sm); font-size: 12px; font-family: 'DM Mono', monospace; background: #fff; }
+.gcal-setup button { margin-top: 8px; padding: 7px 14px; border-radius: var(--radius-sm); border: none; background: var(--blue); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 12px; cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; padding: 12px; gap: 6px; }
+  .logo { border: none; margin: 0; padding: 0; }
+  .main { padding: 16px; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-title">Úkolník</div>
+      <div class="logo-sub">Josef · plánování</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">ZOBRAZENÍ</div>
+      <button class="nav-btn active" onclick="setView('all')" id="nav-all">
+        <span class="nav-dot" style="background:#888"></span> Všechny úkoly
+        <span class="nav-count" id="cnt-all">0</span>
+      </button>
+      <button class="nav-btn" onclick="setView('today')" id="nav-today">
+        <span class="nav-dot" style="background:#c07a10"></span> Dnes
+        <span class="nav-count" id="cnt-today">0</span>
+      </button>
+      <button class="nav-btn" onclick="setView('week')" id="nav-week">
+        <span class="nav-dot" style="background:#2563a8"></span> Tento týden
+        <span class="nav-count" id="cnt-week">0</span>
+      </button>
+      <button class="nav-btn" onclick="setView('done')" id="nav-done">
+        <span class="nav-dot" style="background:#4a7c3f"></span> Hotové
+        <span class="nav-count" id="cnt-done">0</span>
+      </button>
+    </div>
+
+    <div class="nav-section" style="margin-top:8px">
+      <div class="nav-label">KATEGORIE</div>
+      <button class="nav-btn" onclick="setView('cat-Kvalita')" id="nav-cat-Kvalita">
+        <span class="nav-dot" style="background:#2563a8"></span> Kvalita
+      </button>
+      <button class="nav-btn" onclick="setView('cat-Bezpečnost')" id="nav-cat-Bezpečnost">
+        <span class="nav-dot" style="background:#d94040"></span> Bezpečnost
+      </button>
+      <button class="nav-btn" onclick="setView('cat-Eshop')" id="nav-cat-Eshop">
+        <span class="nav-dot" style="background:#c07a10"></span> E-shop
+      </button>
+      <button class="nav-btn" onclick="setView('cat-Tým')" id="nav-cat-Tým">
+        <span class="nav-dot" style="background:#4a7c3f"></span> Tým
+      </button>
+      <button class="nav-btn" onclick="setView('cat-Ostatní')" id="nav-cat-Ostatní">
+        <span class="nav-dot" style="background:#888"></span> Ostatní
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="gcal-btn" id="gcal-btn" onclick="toggleGcalSetup()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="gcal-btn-text">Propojit Google Calendar</span>
+      </button>
+      <div class="gcal-status" id="gcal-status">Není připojeno</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- Google Calendar setup panel -->
+    <div class="gcal-setup" id="gcal-setup" style="display:none">
+      <div class="gcal-setup-title">📅 Propojení s Google Calendar</div>
+      <div class="gcal-setup-text">
+        Zadej svůj Google Calendar API klíč a ID kalendáře. Získáš je na <strong>console.cloud.google.com</strong> → Calendar API.
+        <br>Úkoly s prioritou 🔴 a 🟡 budou automaticky přidány jako události.
+      </div>
+      <input type="text" id="gcal-key-input" placeholder="AIza... (API klíč)" style="margin-top:8px">
+      <input type="text" id="gcal-id-input" placeholder="xxx@group.calendar.google.com (ID kalendáře)" style="margin-top:6px;width:100%;padding:7px 10px;border:1px solid #c3d8f5;border-radius:6px;font-size:12px;font-family:DM Mono,monospace;background:#fff">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button onclick="saveGcalConfig()" style="padding:7px 14px;border-radius:6px;border:none;background:#2563a8;color:#fff;font-size:12px;cursor:pointer">Uložit a propojit</button>
+        <button onclick="document.getElementById('gcal-setup').style.display='none'" style="padding:7px 14px;border-radius:6px;border:1px solid #c3d8f5;background:#fff;font-size:12px;cursor:pointer">Zavřít</button>
+      </div>
+      <div style="margin-top:10px;font-size:10px;color:#666;line-height:1.5">
+        <strong>Jak získat klíč (5 kroků):</strong><br>
+        1. Otevři console.cloud.google.com a přihlas se<br>
+        2. Vytvoř nový projekt nebo vyber existující<br>
+        3. Vyhledej "Google Calendar API" a aktivuj ho<br>
+        4. Přejdi na Credentials → Create Credentials → API Key<br>
+        5. ID kalendáře najdeš v Google Calendar → Nastavení kalendáře
+      </div>
+    </div>
+
+    <div class="topbar">
+      <div class="view-title" id="view-title">Všechny úkoly</div>
+      <button class="btn-new" onclick="openModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nový úkol
+      </button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="filters">
+      <button class="filter-chip active" onclick="setFilter('all')" id="f-all">Vše</button>
+      <button class="filter-chip" onclick="setFilter('red')" id="f-red">🔴 Urgentní</button>
+      <button class="filter-chip" onclick="setFilter('amber')" id="f-amber">🟡 Důležité</button>
+      <button class="filter-chip" onclick="setFilter('green')" id="f-green">🟢 Může počkat</button>
+      <input class="search-input" id="search" placeholder="Hledat..." oninput="render()" type="text">
+    </div>
+
+    <div id="task-list"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" style="display:none" onclick="closeModalBg(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modal-title">Nový úkol</div>
+    <input type="hidden" id="edit-id">
+    <div class="field">
+      <div class="field-label">NÁZEV ÚKOLU</div>
+      <input type="text" id="f-title" placeholder="Co je potřeba udělat?">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <div class="field-label">PRIORITA</div>
+        <select id="f-pri">
+          <option value="red">🔴 Urgentní</option>
+          <option value="amber" selected>🟡 Důležité</option>
+          <option value="green">🟢 Může počkat</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">TERMÍN (dd.mm.rrrr)</div>
+        <input type="text" id="f-date" placeholder="21.04.2026">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <div class="field-label">KATEGORIE</div>
+        <select id="f-cat">
+          <option value="Kvalita">Kvalita</option>
+          <option value="Bezpečnost">Bezpečnost</option>
+          <option value="Eshop">E-shop</option>
+          <option value="Tým">Tým</option>
+          <option value="Ostatní">Ostatní</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">ČAS (volitelné)</div>
+        <input type="text" id="f-time" placeholder="09:00">
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-label">POZNÁMKA / ZÁVISLOSTI</div>
+      <textarea id="f-note" placeholder="Detaily, na co čekat, kdo je zodpovědný..."></textarea>
+    </div>
+    <div class="gcal-note" id="gcal-note" style="display:none">
+      📅 Tento úkol bude synchronizován do Google Calendar
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="document.getElementById('modal').style.display='none'">Zrušit</button>
+      <button class="btn-save" onclick="saveTask()">Uložit úkol</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────
+const STORAGE_KEY = 'josef-ukolnik-v2';
+const GCAL_KEY = 'josef-gcal-config';
+
+let tasks = [];
+let view = 'all';
+let filter = 'all';
+let gcalConfig = null;
+
+const priColors = { red: '#d94040', amber: '#c07a10', green: '#4a7c3f' };
+const priLabels = { red: 'Urgentní', amber: 'Důležité', green: 'Může počkat' };
+const catBadge = { Kvalita:'badge-blue', Bezpečnost:'badge-red', Eshop:'badge-amber', Tým:'badge-green', Ostatní:'badge-gray' };
+const viewTitles = { all:'Všechny úkoly', today:'Dnes', week:'Tento týden', done:'Hotové',
+  'cat-Kvalita':'Kvalita','cat-Bezpečnost':'Bezpečnost','cat-Eshop':'E-shop','cat-Tým':'Tým','cat-Ostatní':'Ostatní' };
+
+function load() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) { try { tasks = JSON.parse(raw); } catch(e) {} }
+  else { tasks = defaultTasks(); }
+  const gc = localStorage.getItem(GCAL_KEY);
+  if (gc) { try { gcalConfig = JSON.parse(gc); updateGcalUI(); } catch(e) {} }
+}
+
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+function defaultTasks() {
+  const today = fmtDate(new Date());
+  const d2 = fmtDate(addDays(new Date(), 2));
+  const d4 = fmtDate(addDays(new Date(), 4));
+  return [
+    { id: 1, title: 'Připravit podklady pro audit ISO 9001', pri: 'red', cat: 'Kvalita', date: today, time: '09:00', note: 'Sekce 8.3 – design review', done: false, gcalId: null },
+    { id: 2, title: 'Zkontrolovat nové produkty v e-shopu – popisky', pri: 'amber', cat: 'Eshop', date: d2, time: '', note: '', done: false, gcalId: null },
+    { id: 3, title: 'Naplánovat týmový meeting – Lean workshop', pri: 'amber', cat: 'Tým', date: d2, time: '13:00', note: 'MSA téma', done: false, gcalId: null },
+    { id: 4, title: 'Zpracovat BOZP školení pro nové pracovníky', pri: 'amber', cat: 'Bezpečnost', date: d4, time: '', note: '', done: false, gcalId: null },
+    { id: 5, title: 'Navrhnout nový produkt pro laser – vzor', pri: 'green', cat: 'Eshop', date: '', time: '', note: 'xTool – zkusit nový vzor', done: false, gcalId: null },
+  ];
+}
+
+// ─── DATE HELPERS ─────────────────────────────────────
+function fmtDate(d) {
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return `${dd}.${mm}.${d.getFullYear()}`;
+}
+function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate()+n); return r; }
+function parseDate(str) {
+  if (!str) return null;
+  const parts = str.split('.');
+  if (parts.length < 3) return null;
+  return new Date(parseInt(parts[2]), parseInt(parts[1])-1, parseInt(parts[0]));
+}
+function isToday(str) {
+  const d = parseDate(str);
+  if (!d) return false;
+  const t = new Date();
+  return d.getDate()===t.getDate() && d.getMonth()===t.getMonth() && d.getFullYear()===t.getFullYear();
+}
+function isThisWeek(str) {
+  const d = parseDate(str);
+  if (!d) return false;
+  const now = new Date();
+  const start = new Date(now); start.setDate(now.getDate() - now.getDay() + 1);
+  const end = new Date(start); end.setDate(start.getDate()+6);
+  return d >= start && d <= end;
+}
+function isOverdue(str) {
+  const d = parseDate(str);
+  if (!d) return false;
+  const t = new Date(); t.setHours(0,0,0,0);
+  return d < t;
+}
+
+// ─── VIEW / FILTER ────────────────────────────────────
+function setView(v) {
+  view = v;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('nav-' + v);
+  if (el) el.classList.add('active');
+  document.getElementById('view-title').textContent = viewTitles[v] || v;
+  render();
+}
+
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  document.getElementById('f-' + f).classList.add('active');
+  render();
+}
+
+function getFiltered() {
+  const q = (document.getElementById('search')?.value || '').toLowerCase();
+  return tasks.filter(t => {
+    if (view === 'done') return t.done;
+    if (view === 'today') return !t.done && isToday(t.date);
+    if (view === 'week') return !t.done && isThisWeek(t.date);
+    if (view.startsWith('cat-')) return !t.done && t.cat === view.replace('cat-','');
+    return !t.done;
+  }).filter(t => {
+    if (filter !== 'all' && t.pri !== filter) return false;
+    if (q && !t.title.toLowerCase().includes(q) && !t.note.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+// ─── RENDER ───────────────────────────────────────────
+function render() {
+  renderStats();
+  renderTasks();
+  renderCounts();
+  // show gcal note in modal
+  const pri = document.getElementById('f-pri')?.value;
+  const gcNote = document.getElementById('gcal-note');
+  if (gcNote) gcNote.style.display = (gcalConfig && (pri==='red'||pri==='amber')) ? 'flex' : 'none';
+}
+
+function renderStats() {
+  const active = tasks.filter(t=>!t.done).length;
+  const urg = tasks.filter(t=>!t.done&&t.pri==='red').length;
+  const done = tasks.filter(t=>t.done).length;
+  const pct = Math.round(done/(active+done||1)*100);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-n">${active}</div><div class="stat-l">AKTIVNÍ</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--red)">${urg}</div><div class="stat-l">URGENTNÍ</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--green)">${done}</div><div class="stat-l">HOTOVÉ</div></div>
+    <div class="stat"><div class="stat-n">${pct}%</div><div class="stat-l">SPLNĚNO</div></div>
+  `;
+}
+
+function renderCounts() {
+  document.getElementById('cnt-all').textContent = tasks.filter(t=>!t.done).length;
+  document.getElementById('cnt-today').textContent = tasks.filter(t=>!t.done&&isToday(t.date)).length;
+  document.getElementById('cnt-week').textContent = tasks.filter(t=>!t.done&&isThisWeek(t.date)).length;
+  document.getElementById('cnt-done').textContent = tasks.filter(t=>t.done).length;
+}
+
+function taskCard(t) {
+  const overdue = !t.done && t.date && isOverdue(t.date);
+  const dateColor = overdue ? 'color:var(--red);font-weight:500' : '';
+  const gcIcon = t.gcalId ? `<span class="gcal-badge">GCal</span>` : '';
+  return `<div class="task-card${t.done?' done':''}" id="card-${t.id}">
+    <div class="pri-bar" style="background:${priColors[t.pri]}"></div>
+    <div class="check${t.done?' checked':''}" onclick="toggle(${t.id})">${t.done?'✓':''}</div>
+    <div class="task-body">
+      <div class="task-title">${t.title}</div>
+      <div class="task-meta">
+        <span class="badge ${catBadge[t.cat]||'badge-gray'}">${t.cat}</span>
+        ${t.date?`<span class="task-date" style="${dateColor}">${t.date}${t.time?' '+t.time:''}${overdue?' ⚠':''}` + `</span>`:''}
+        ${gcIcon}
+      </div>
+      ${t.note?`<div class="task-note">${t.note}</div>`:''}
+    </div>
+    <div class="task-actions">
+      <button class="task-icon-btn" onclick="editTask(${t.id})" title="Upravit">✎</button>
+      <button class="task-icon-btn" onclick="deleteTask(${t.id})" title="Smazat" style="color:var(--red)">×</button>
+    </div>
+  </div>`;
+}
+
+function renderTasks() {
+  const list = document.getElementById('task-list');
+  const filtered = getFiltered();
+  if (view === 'all' || view === 'week' || view.startsWith('cat-')) {
+    const groups = [
+      { label: '🔴 URGENTNÍ', items: filtered.filter(t=>t.pri==='red') },
+      { label: '🟡 DŮLEŽITÉ', items: filtered.filter(t=>t.pri==='amber') },
+      { label: '🟢 MŮŽE POČKAT', items: filtered.filter(t=>t.pri==='green') },
+    ];
+    list.innerHTML = groups.map(g => g.items.length ? `
+      <div class="section-head"><span class="section-label">${g.label}</span><div class="section-line"></div></div>
+      ${g.items.map(taskCard).join('')}` : '').join('');
+  } else {
+    list.innerHTML = filtered.length ? filtered.map(taskCard).join('') :
+      `<div class="empty">Žádné úkoly v tomto zobrazení</div>`;
+  }
+  if (!filtered.length && (view==='all'||view==='week')) {
+    list.innerHTML = `<div class="empty">Žádné úkoly – přidej první kliknutím na "+ Nový úkol"</div>`;
+  }
+}
+
+// ─── TASK CRUD ────────────────────────────────────────
+function toggle(id) {
+  const t = tasks.find(x=>x.id===id);
+  if (!t) return;
+  t.done = !t.done;
+  if (t.done && t.gcalId) removeGcalEvent(t);
+  save(); render();
+  showToast(t.done ? '✓ Úkol splněn' : 'Úkol znovu aktivován');
+}
+
+let nextId = () => (tasks.length ? Math.max(...tasks.map(t=>t.id))+1 : 1);
+
+function openModal(editId) {
+  document.getElementById('modal-title').textContent = editId ? 'Upravit úkol' : 'Nový úkol';
+  document.getElementById('edit-id').value = editId || '';
+  if (editId) {
+    const t = tasks.find(x=>x.id===editId);
+    document.getElementById('f-title').value = t.title;
+    document.getElementById('f-pri').value = t.pri;
+    document.getElementById('f-date').value = t.date;
+    document.getElementById('f-time').value = t.time || '';
+    document.getElementById('f-cat').value = t.cat;
+    document.getElementById('f-note').value = t.note;
+  } else {
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-pri').value = 'amber';
+    document.getElementById('f-date').value = '';
+    document.getElementById('f-time').value = '';
+    document.getElementById('f-cat').value = 'Kvalita';
+    document.getElementById('f-note').value = '';
+  }
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('f-title').focus();
+  updateGcalNote();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('f-pri')?.addEventListener('change', updateGcalNote);
+});
+
+function updateGcalNote() {
+  const pri = document.getElementById('f-pri')?.value;
+  const gcNote = document.getElementById('gcal-note');
+  if (gcNote) gcNote.style.display = (gcalConfig && (pri==='red'||pri==='amber')) ? 'flex' : 'none';
+}
+
+function closeModalBg(e) { if (e.target===e.currentTarget) document.getElementById('modal').style.display='none'; }
+
+async function saveTask() {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { document.getElementById('f-title').style.border='1px solid var(--red)'; return; }
+  document.getElementById('f-title').style.border='';
+  const editId = parseInt(document.getElementById('edit-id').value) || null;
+  const data = {
+    title, pri: document.getElementById('f-pri').value,
+    date: document.getElementById('f-date').value.trim(),
+    time: document.getElementById('f-time').value.trim(),
+    cat: document.getElementById('f-cat').value,
+    note: document.getElementById('f-note').value.trim(),
+    done: false, gcalId: null
+  };
+  if (editId) {
+    const t = tasks.find(x=>x.id===editId);
+    Object.assign(t, data);
+    if (gcalConfig && (t.pri==='red'||t.pri==='amber') && t.date) {
+      if (t.gcalId) await updateGcalEvent(t); else await createGcalEvent(t);
+    }
+    showToast('Úkol upraven');
+  } else {
+    data.id = nextId();
+    tasks.unshift(data);
+    if (gcalConfig && (data.pri==='red'||data.pri==='amber') && data.date) {
+      await createGcalEvent(data);
+    }
+    showToast('Úkol přidán');
+  }
+  save(); render();
+  document.getElementById('modal').style.display = 'none';
+}
+
+function editTask(id) { openModal(id); }
+
+function deleteTask(id) {
+  if (!confirm('Opravdu smazat tento úkol?')) return;
+  const t = tasks.find(x=>x.id===id);
+  if (t && t.gcalId) removeGcalEvent(t);
+  tasks = tasks.filter(x=>x.id!==id);
+  save(); render();
+  showToast('Úkol smazán');
+}
+
+// ─── GOOGLE CALENDAR ──────────────────────────────────
+function toggleGcalSetup() {
+  const s = document.getElementById('gcal-setup');
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+  if (gcalConfig) {
+    document.getElementById('gcal-key-input').value = gcalConfig.key || '';
+    document.getElementById('gcal-id-input').value = gcalConfig.calId || '';
+  }
+}
+
+function saveGcalConfig() {
+  const key = document.getElementById('gcal-key-input').value.trim();
+  const calId = document.getElementById('gcal-id-input').value.trim();
+  if (!key || !calId) { alert('Zadej prosím oba údaje.'); return; }
+  gcalConfig = { key, calId };
+  localStorage.setItem(GCAL_KEY, JSON.stringify(gcalConfig));
+  updateGcalUI();
+  document.getElementById('gcal-setup').style.display = 'none';
+  showToast('Google Calendar propojen ✓');
+  syncAllToGcal();
+}
+
+function updateGcalUI() {
+  const btn = document.getElementById('gcal-btn');
+  const status = document.getElementById('gcal-status');
+  if (gcalConfig) {
+    btn.classList.add('connected');
+    document.getElementById('gcal-btn-text').textContent = 'Google Calendar ✓';
+    status.textContent = gcalConfig.calId ? gcalConfig.calId.slice(0,28)+'…' : 'Připojeno';
+  } else {
+    btn.classList.remove('connected');
+    document.getElementById('gcal-btn-text').textContent = 'Propojit Google Calendar';
+    status.textContent = 'Není připojeno';
+  }
+}
+
+function toGcalDate(dateStr, timeStr) {
+  const d = parseDate(dateStr);
+  if (!d) return null;
+  if (timeStr) {
+    const [h,m] = timeStr.split(':');
+    d.setHours(parseInt(h), parseInt(m||0));
+    return { dateTime: d.toISOString(), timeZone: 'Europe/Prague' };
+  }
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return { date: `${d.getFullYear()}-${mm}-${dd}` };
+}
+
+async function createGcalEvent(task) {
+  if (!gcalConfig || !task.date) return;
+  const start = toGcalDate(task.date, task.time);
+  if (!start) return;
+  const end = task.time ? { dateTime: new Date(new Date(start.dateTime).getTime()+3600000).toISOString(), timeZone:'Europe/Prague' } : start;
+  const priEmoji = task.pri === 'red' ? '🔴' : '🟡';
+  const body = {
+    summary: `${priEmoji} [${task.cat}] ${task.title}`,
+    description: task.note || '',
+    start, end,
+    colorId: task.pri === 'red' ? '11' : '5'
+  };
+  try {
+    const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(gcalConfig.calId)}/events?key=${gcalConfig.key}`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    });
+    const data = await r.json();
+    if (data.id) { task.gcalId = data.id; save(); }
+    else if (data.error) showToast('GCal chyba: '+data.error.message);
+  } catch(e) { console.error(e); }
+}
+
+async function updateGcalEvent(task) {
+  if (!gcalConfig || !task.gcalId || !task.date) return;
+  const start = toGcalDate(task.date, task.time);
+  if (!start) return;
+  const end = task.time ? { dateTime: new Date(new Date(start.dateTime).getTime()+3600000).toISOString(), timeZone:'Europe/Prague' } : start;
+  const priEmoji = task.pri==='red'?'🔴':'🟡';
+  const body = { summary:`${priEmoji} [${task.cat}] ${task.title}`, description:task.note||'', start, end, colorId:task.pri==='red'?'11':'5' };
+  try {
+    await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(gcalConfig.calId)}/events/${task.gcalId}?key=${gcalConfig.key}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  } catch(e) {}
+}
+
+async function removeGcalEvent(task) {
+  if (!gcalConfig || !task.gcalId) return;
+  try {
+    await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(gcalConfig.calId)}/events/${task.gcalId}?key=${gcalConfig.key}`,{method:'DELETE'});
+    task.gcalId = null; save();
+  } catch(e) {}
+}
+
+async function syncAllToGcal() {
+  if (!gcalConfig) return;
+  const toSync = tasks.filter(t=>!t.done&&!t.gcalId&&t.date&&(t.pri==='red'||t.pri==='amber'));
+  for (const t of toSync) await createGcalEvent(t);
+  render();
+  showToast(`Synchronizováno ${toSync.length} úkolů do Google Calendar`);
+}
+
+// ─── TOAST ────────────────────────────────────────────
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 2800);
+}
+
+// ─── KEYBOARD ─────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') document.getElementById('modal').style.display='none';
+  if ((e.ctrlKey||e.metaKey) && e.key==='Enter') { if(document.getElementById('modal').style.display!=='none') saveTask(); }
+  if ((e.ctrlKey||e.metaKey) && e.key==='n') { e.preventDefault(); openModal(); }
+});
+
+// ─── INIT ─────────────────────────────────────────────
+load();
+render();
+</script>
+</body>
+</html>
