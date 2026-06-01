@@ -15,342 +15,653 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 36px 20px 48px;
+  gap: 24px;
 }
-.header { text-align: center; margin-bottom: 28px; }
+.header { text-align: center; }
 .header h1 { color: #f0efe9; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
 .header p  { color: #6b6860; font-size: 12px; font-family: 'DM Mono', monospace; }
+.cards { display: flex; gap: 20px; max-width: 980px; width: 100%; flex-wrap: wrap; }
 .card {
   background: #fff;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 24px 80px rgba(0,0,0,.45);
-  max-width: 980px;
-  width: 100%;
+  flex: 1;
+  min-width: 280px;
+}
+.card-title {
+  background: #1a2530;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  letter-spacing: 0.05em;
 }
 svg { display: block; width: 100%; height: auto; }
-.footer { margin-top: 20px; color: #4a4844; font-size: 11px; font-family: 'DM Mono', monospace; text-align: center; }
+.footer { color: #4a4844; font-size: 11px; font-family: 'DM Mono', monospace; text-align: center; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>Lodní kontejner v zemním náspu</h1>
-  <p>z boku do půlky délky · boční pohled · svah ukrývá zadní polovinu</p>
+  <p>zasunut z boku do svahu · polovina šířky uvnitř · boční stěna + čelní stěna viditelné</p>
 </div>
 
-<div class="card">
-<svg viewBox="0 0 980 530" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#9fc9e6"/>
-    <stop offset="100%" stop-color="#dceefa"/>
-  </linearGradient>
-  <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#8a6025"/>
-    <stop offset="100%" stop-color="#3a220c"/>
-  </linearGradient>
-  <linearGradient id="gHill" x1="0.3" y1="0" x2="0.8" y2="1">
-    <stop offset="0%"   stop-color="#7a5820"/>
-    <stop offset="50%"  stop-color="#5e3e12"/>
-    <stop offset="100%" stop-color="#3a2208"/>
-  </linearGradient>
-  <linearGradient id="gWoodA" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#c8884e"/>
-    <stop offset="100%" stop-color="#a86830"/>
-  </linearGradient>
-  <linearGradient id="gWoodB" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#b87c40"/>
-    <stop offset="100%" stop-color="#9a5e28"/>
-  </linearGradient>
-  <linearGradient id="gWoodC" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#d09058"/>
-    <stop offset="100%" stop-color="#b07038"/>
-  </linearGradient>
-  <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%"   stop-color="#4a5f6e"/>
-    <stop offset="100%" stop-color="#2e404e"/>
-  </linearGradient>
-  <linearGradient id="gEndFace" x1="1" y1="0" x2="0" y2="0">
-    <stop offset="0%"   stop-color="#2a3a48"/>
-    <stop offset="100%" stop-color="#1a2a36"/>
-  </linearGradient>
-  <linearGradient id="gHillFace" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%"   stop-color="#9a7030"/>
-    <stop offset="100%" stop-color="#5a3c14"/>
-  </linearGradient>
-  <pattern id="pGravel" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-    <rect width="10" height="10" fill="#a8a8a8"/>
-    <circle cx="2.5" cy="2.5" r="1.8" fill="#888"/>
-    <circle cx="7"   cy="6"   r="1.4" fill="#bbb"/>
-    <circle cx="4"   cy="8"   r="1.2" fill="#999"/>
-    <circle cx="8.5" cy="2"   r="1"   fill="#ccc"/>
-  </pattern>
-  <pattern id="pNop" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
-    <rect width="7" height="7" fill="#1c1c1c"/>
-    <circle cx="3.5" cy="3.5" r="2"   fill="#2e2e2e"/>
-    <circle cx="3.5" cy="3.5" r="1"   fill="#111"/>
-  </pattern>
-  <pattern id="pGrass" x="0" y="0" width="14" height="12" patternUnits="userSpaceOnUse">
-    <rect width="14" height="12" fill="#4a7c3f"/>
-    <line x1="2"  y1="12" x2="0"  y2="5"  stroke="#5a9450" stroke-width="1.5"/>
-    <line x1="5"  y1="12" x2="7"  y2="4"  stroke="#3e6b33" stroke-width="1.5"/>
-    <line x1="9"  y1="12" x2="12" y2="6"  stroke="#5a9450" stroke-width="1.5"/>
-    <line x1="13" y1="12" x2="11" y2="5"  stroke="#4a8442" stroke-width="1.2"/>
-  </pattern>
-  <filter id="fShadow">
-    <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#0003"/>
-  </filter>
-</defs>
+<div class="cards">
 
-<!-- ═══ SKY ═══ -->
-<rect x="0" y="0" width="980" height="395" fill="url(#gSky)"/>
+<!-- ════════════════════
+     KARTA 1: Perspektivní pohled
+════════════════════ -->
+<div class="card" style="flex:2; min-width:400px">
+  <div class="card-title">PERSPEKTIVNÍ POHLED – co uvidíte z venku</div>
+  <svg viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#9fc9e6"/>
+      <stop offset="100%" stop-color="#d8edf8"/>
+    </linearGradient>
+    <linearGradient id="earth1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#8a6025"/>
+      <stop offset="100%" stop-color="#3a220c"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0.4" y1="0" x2="0.8" y2="1">
+      <stop offset="0%"   stop-color="#7a5a1e"/>
+      <stop offset="60%"  stop-color="#5a3e12"/>
+      <stop offset="100%" stop-color="#38200a"/>
+    </linearGradient>
+    <linearGradient id="wa1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#c8884e"/>
+      <stop offset="100%" stop-color="#a86830"/>
+    </linearGradient>
+    <linearGradient id="wb1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#b87c40"/>
+      <stop offset="100%" stop-color="#9a5e28"/>
+    </linearGradient>
+    <linearGradient id="wc1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#d09058"/>
+      <stop offset="100%" stop-color="#b07038"/>
+    </linearGradient>
+    <linearGradient id="roof1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#4a5f6e"/>
+      <stop offset="100%" stop-color="#3a4e5c"/>
+    </linearGradient>
+    <linearGradient id="rooftop1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#3a5060"/>
+      <stop offset="100%" stop-color="#2a3e4c"/>
+    </linearGradient>
+    <linearGradient id="side1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#9aab b8"/>
+      <stop offset="100%" stop-color="#7a8b98"/>
+    </linearGradient>
+    <pattern id="pg1" x="0" y="0" width="14" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="12" fill="#4a7c3f"/>
+      <line x1="2"  y1="12" x2="0"  y2="5"  stroke="#5a9450" stroke-width="1.5"/>
+      <line x1="5"  y1="12" x2="7"  y2="4"  stroke="#3e6b33" stroke-width="1.5"/>
+      <line x1="9"  y1="12" x2="12" y2="6"  stroke="#5a9450" stroke-width="1.5"/>
+    </pattern>
+    <filter id="fs1">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0003"/>
+    </filter>
+  </defs>
 
-<!-- Sun -->
-<circle cx="880" cy="68" r="40" fill="#ffe06660"/>
-<circle cx="880" cy="68" r="26" fill="#fff4aa"/>
+  <!-- Sky -->
+  <rect x="0" y="0" width="620" height="420" fill="url(#sky1)"/>
 
-<!-- Clouds -->
-<g opacity="0.80">
-  <ellipse cx="120" cy="84"  rx="60"  ry="24" fill="white"/>
-  <ellipse cx="152" cy="70"  rx="42"  ry="22" fill="white"/>
-  <ellipse cx="92"  cy="78"  rx="34"  ry="17" fill="white"/>
-</g>
-<g opacity="0.55">
-  <ellipse cx="500" cy="60"  rx="50"  ry="20" fill="white"/>
-  <ellipse cx="526" cy="48"  rx="36"  ry="17" fill="white"/>
-  <ellipse cx="474" cy="55"  rx="28"  ry="15" fill="white"/>
-</g>
+  <!-- Sun -->
+  <circle cx="570" cy="55" r="32" fill="#ffe06655"/>
+  <circle cx="570" cy="55" r="20" fill="#fff4aa"/>
 
-<!-- ═══ GROUND (flat earth below y=375) ═══ -->
-<rect x="0" y="375" width="980" height="155" fill="url(#gGround)"/>
-<rect x="0" y="375" width="980" height="20"  fill="#8a6025"/>
+  <!-- Clouds -->
+  <g opacity="0.75">
+    <ellipse cx="80"  cy="65" rx="52" ry="20" fill="white"/>
+    <ellipse cx="108" cy="54" rx="36" ry="18" fill="white"/>
+    <ellipse cx="56"  cy="60" rx="30" ry="14" fill="white"/>
+  </g>
+  <g opacity="0.5">
+    <ellipse cx="340" cy="50" rx="44" ry="17" fill="white"/>
+    <ellipse cx="364" cy="40" rx="30" ry="15" fill="white"/>
+  </g>
 
-<!-- ═══ CONTAINER
-     Full length: x=100 → x=820 (720px ≈ 12 m)
-     Height: y=220 → y=375 (155px ≈ 2.6 m)
-     MIDPOINT: x=460 — left half exposed, right half in hill
-═══ -->
+  <!-- Ground -->
+  <rect x="0" y="290" width="620" height="130" fill="url(#earth1)"/>
+  <rect x="0" y="290" width="620" height="18"  fill="#8a6025"/>
 
-<!-- Buried half ghost outline (drawn first, hill will cover it, redrawn after) -->
+  <!-- ═══ CONTAINER in perspective ═══
+       This is a 3/4 perspective view.
+       The container is pushed into the hill from the BACK (right side of image).
+       Left face (ČELO = front end, 2.4m wide) is fully visible.
+       Long side (BOČNÍ STĚNA, 12m) is visible in perspective going right toward the hill.
+       The back half of the long side disappears into the hill.
 
-<!-- ─── EXPOSED HALF (x=100..460) ─── -->
-<!-- Frame background -->
-<rect x="100" y="220" width="360" height="155" fill="#3a4a55"/>
+       Perspective: vanishing point roughly at (620, 210)
+       Front-left bottom:  (70, 285)
+       Front-right bottom: (200, 285)  ← front face is 130px wide (represents 2.4m)
+       Front-left top:     (70, 185)
+       Front-right top:    (200, 185)  ← front face is 100px tall (represents 2.6m)
 
-<!-- Wood cladding planks -->
-<rect x="106" y="223" width="348" height="17" fill="url(#gWoodA)" rx="1"/>
-<rect x="106" y="223" width="348" height="3"  fill="#d89060" opacity="0.35"/>
-<rect x="106" y="242" width="348" height="16" fill="url(#gWoodB)" rx="1"/>
-<rect x="106" y="260" width="348" height="17" fill="url(#gWoodC)" rx="1"/>
-<rect x="106" y="260" width="348" height="3"  fill="#d89060" opacity="0.35"/>
-<rect x="106" y="279" width="348" height="16" fill="url(#gWoodA)" rx="1"/>
-<rect x="106" y="297" width="348" height="17" fill="url(#gWoodB)" rx="1"/>
-<rect x="106" y="297" width="348" height="3"  fill="#d89060" opacity="0.30"/>
-<rect x="106" y="316" width="348" height="16" fill="url(#gWoodC)" rx="1"/>
-<rect x="106" y="334" width="348" height="17" fill="url(#gWoodA)" rx="1"/>
-<rect x="106" y="334" width="348" height="3"  fill="#d89060" opacity="0.35"/>
-<rect x="106" y="353" width="348" height="22" fill="url(#gWoodB)" rx="1"/>
+       Going into perspective (right side = long face, 12m):
+       Back-right bottom:  (500, 304) ← perspective foreshortened
+       Back-right top:     (500, 210)
 
-<!-- Wood grain hints -->
-<line x1="168" y1="223" x2="166" y2="375" stroke="#8a5025" stroke-width="0.5" opacity="0.22"/>
-<line x1="248" y1="223" x2="250" y2="375" stroke="#8a5025" stroke-width="0.5" opacity="0.22"/>
-<line x1="340" y1="223" x2="338" y2="375" stroke="#8a5025" stroke-width="0.5" opacity="0.22"/>
-<line x1="416" y1="223" x2="418" y2="375" stroke="#8a5025" stroke-width="0.5" opacity="0.22"/>
+       Container long side (visible half of it, other half in hill):
+       The hill face intersects around x=350 (halfway along the perspective long face)
+  ═══ -->
 
-<!-- Corner posts (exposed half) -->
-<rect x="100" y="220" width="8"  height="155" fill="#1e2e3a"/>
-<rect x="452" y="220" width="7"  height="155" fill="#1e2e3a" opacity="0.6"/>
+  <!-- Long side BOTTOM perspective line -->
+  <!-- Back long face (visible portion before hill): x=200..480 bottom -->
 
-<!-- === DOOR on long side === -->
-<rect x="136" y="237" width="70" height="137" fill="#0f1e2a" rx="2"/>
-<rect x="138" y="239" width="66" height="133" fill="#142030" rx="1"/>
-<rect x="140" y="241" width="28" height="59"  fill="#16253a" rx="1"/>
-<rect x="172" y="241" width="26" height="59"  fill="#16253a" rx="1"/>
-<rect x="140" y="304" width="28" height="64"  fill="#16253a" rx="1"/>
-<rect x="172" y="304" width="26" height="64"  fill="#16253a" rx="1"/>
-<circle cx="167" cy="318" r="5"   fill="#8a9ba8"/>
-<circle cx="167" cy="318" r="2.5" fill="#607080"/>
-<rect x="139" y="250" width="8" height="11" fill="#4a5a65" rx="1"/>
-<rect x="139" y="305" width="8" height="11" fill="#4a5a65" rx="1"/>
+  <!-- Bottom face of container (ground) - slight perspective trapezoid -->
+  <polygon points="70,285 200,285 500,304 370,304" fill="#1e2e3a" opacity="0.5"/>
 
-<!-- Window -->
-<rect x="346" y="238" width="92" height="66" fill="#0e2035" rx="3"/>
-<rect x="349" y="241" width="86" height="60" fill="#1a3a58" rx="1"/>
-<line x1="391" y1="241" x2="391" y2="301" stroke="#1e4870" stroke-width="2.5"/>
-<line x1="349" y1="271" x2="435" y2="271" stroke="#1e4870" stroke-width="2.5"/>
-<line x1="356" y1="246" x2="370" y2="268" stroke="white" stroke-width="1.8" opacity="0.16"/>
+  <!-- === LONG SIDE (boční stěna) ===
+       Visible portion: from front corner (200,285/185) going right,
+       stops at hill face around x=370-380
+       This is the main large face with wood cladding
+  -->
+  <!-- Long side frame -->
+  <polygon points="200,185 480,198 480,304 200,285" fill="#3a4a55"/>
 
-<!-- === ROOF (exposed half) === -->
-<rect x="95"  y="205" width="372" height="18" fill="url(#gRoof)" rx="1"/>
-<rect x="93"  y="219" width="376" height="5"  fill="#1e2e3a"/>
-<line x1="95" y1="210" x2="467" y2="210" stroke="#5a7a8e" stroke-width="1.2" stroke-dasharray="16,8" opacity="0.55"/>
+  <!-- Wood planks on long side (horizontal, slightly angled due to perspective) -->
+  <!-- Each plank is a thin trapezoid -->
+  <polygon points="205,188 476,201 476,211 205,198" fill="url(#wa1)"/>
+  <polygon points="205,200 476,213 476,222 205,210" fill="url(#wb1)"/>
+  <polygon points="205,212 476,225 476,234 205,222" fill="url(#wc1)"/>
+  <polygon points="205,224 476,237 476,246 205,234" fill="url(#wa1)"/>
+  <polygon points="205,236 476,249 476,258 205,246" fill="url(#wb1)"/>
+  <polygon points="205,248 476,261 476,270 205,258" fill="url(#wc1)"/>
+  <polygon points="205,260 476,273 476,282 205,270" fill="url(#wa1)"/>
+  <polygon points="205,272 476,285 476,294 205,282" fill="url(#wb1)"/>
 
-<!-- === END FACE (slight 3-D hint on left) === -->
-<polygon points="100,220 84,208 84,363 100,375" fill="url(#gEndFace)"/>
-<line x1="84" y1="208" x2="84"  y2="363" stroke="#141e28" stroke-width="2"/>
-<polygon points="95,205 79,192 84,208 100,220" fill="#2e404e"/>
-<!-- Door hint on end face -->
-<rect x="86" y="293" width="13" height="46" fill="#0a1820" rx="1"/>
+  <!-- Corner post at front-right / long side junction -->
+  <polygon points="200,185 207,185 507,200 500,200" fill="#1a2a38" opacity="0.7"/>
+  <line x1="200" y1="185" x2="200" y2="285" stroke="#1a2a38" stroke-width="3"/>
 
-<!-- ═══ EARTH + HILL ═══
-     Hill rises from x≈450 at ground, covers buried right half.
-     The buried container half (x=460..820) sits inside the hill.
-═══ -->
+  <!-- Window on long side -->
+  <polygon points="290,218 390,222 390,260 290,256" fill="#0e2035" opacity="0.95"/>
+  <polygon points="293,221 387,225 387,257 293,253" fill="#1a3a58"/>
+  <line x1="339" y1="222" x2="340" y2="257" stroke="#1e4870" stroke-width="2"/>
+  <line x1="293" y1="239" x2="387" y2="241" stroke="#1e4870" stroke-width="2"/>
+  <line x1="300" y1="226" x2="312" y2="244" stroke="white" stroke-width="1.5" opacity="0.15"/>
 
-<!-- Hill polygon: starts at (450,375) ground, rises steep left face,
-     curves over buried container, returns to ground right side -->
-<path d="M 452,375 L 442,215 C 462,190 520,166 618,156 C 716,146 808,164 874,218 C 926,254 962,314 980,375 Z"
-      fill="url(#gHill)"/>
+  <!-- === HILL (svah) - covers back half of long side ===
+       Hill polygon: rises from the right part of the long side onward.
+       The "back" half of the container (x≈350..480 in perspective) is inside the hill.
+       Hill rises from ground level at x≈330, goes up and to the right.
+  -->
+  <path d="M 340,295 L 325,178 C 345,155 400,138 480,132 C 540,126 590,140 620,175 L 620,420 L 280,420 L 280,295 Z"
+        fill="url(#hill1)"/>
 
-<!-- Hill left face (cut face of embankment) slight highlight -->
-<line x1="452" y1="375" x2="442" y2="215" stroke="#9a7030" stroke-width="5" opacity="0.6"/>
-<line x1="452" y1="375" x2="442" y2="215" stroke="#6a4818" stroke-width="2"/>
+  <!-- Hill face (where container enters the hill) - angled slightly -->
+  <line x1="340" y1="295" x2="325" y2="178" stroke="#9a7030" stroke-width="5" opacity="0.5"/>
+  <line x1="340" y1="295" x2="325" y2="178" stroke="#6a4818" stroke-width="2"/>
 
-<!-- Topsoil on hill and ground -->
-<path d="M 452,373 L 442,213 C 462,188 521,164 619,154 C 717,144 809,162 875,216"
-      fill="none" stroke="#9a7030" stroke-width="14" opacity="0.5"/>
+  <!-- Topsoil on hill -->
+  <path d="M 340,293 L 325,176 C 346,153 401,136 481,130 C 541,124 591,138 620,173"
+        fill="none" stroke="#9a7030" stroke-width="12" opacity="0.45"/>
+  <!-- Grass on hill -->
+  <path d="M 340,290 L 326,174 C 347,150 402,133 482,127 C 542,121 592,135 620,170"
+        fill="none" stroke="#4a7c3f" stroke-width="8" opacity="0.88"/>
+  <path d="M 340,290 L 326,174 C 347,150 402,133 482,127 C 542,121 592,135 620,170"
+        fill="none" stroke="#6aaa5a" stroke-width="3" opacity="0.5"/>
 
-<!-- Grass on flat ground (left of hill) -->
-<rect x="0"   y="367" width="456" height="16" fill="url(#pGrass)"/>
+  <!-- Wildflowers on hill -->
+  <circle cx="360" cy="168" r="3"   fill="#ffe066" opacity="0.75"/>
+  <circle cx="400" cy="150" r="2.5" fill="white"   opacity="0.70"/>
+  <circle cx="448" cy="138" r="3"   fill="#ff9999" opacity="0.65"/>
+  <circle cx="500" cy="133" r="2.5" fill="#ffe066" opacity="0.75"/>
+  <circle cx="555" cy="132" r="2.5" fill="white"   opacity="0.65"/>
 
-<!-- Grass strip on hill surface -->
-<path d="M 452,370 L 443,212 C 463,187 522,163 620,153 C 718,143 810,161 876,215"
-      fill="none" stroke="#4a7c3f" stroke-width="9" opacity="0.85"/>
-<path d="M 452,370 L 443,212 C 463,187 522,163 620,153 C 718,143 810,161 876,215"
-      fill="none" stroke="#6aaa5a" stroke-width="3" opacity="0.55"/>
+  <!-- Grass in front (ground flat) -->
+  <rect x="0" y="283" width="345" height="16" fill="url(#pg1)"/>
+  <rect x="0" y="290" width="345" height="8"  fill="#9a7030" opacity="0.6"/>
 
-<!-- Wildflowers on hill -->
-<circle cx="488" cy="192" r="3"   fill="#ffe066" opacity="0.75"/>
-<circle cx="530" cy="172" r="2.5" fill="white"   opacity="0.70"/>
-<circle cx="580" cy="162" r="3"   fill="#ff9999" opacity="0.65"/>
-<circle cx="638" cy="156" r="2.5" fill="#ffe066" opacity="0.75"/>
-<circle cx="690" cy="158" r="3"   fill="white"   opacity="0.65"/>
-<circle cx="748" cy="166" r="2.5" fill="#ffe066" opacity="0.70"/>
+  <!-- === FRONT FACE (ČELO) === -->
+  <!-- Main front face rectangle -->
+  <rect x="70" y="185" width="130" height="100" fill="#3a4a55"/>
 
-<!-- Buried container ghost lines (on top of hill) -->
-<rect x="460" y="220" width="360" height="155"
-      fill="none" stroke="#c8a06850" stroke-width="1.5" stroke-dasharray="11,6"/>
+  <!-- Wood cladding on front face -->
+  <rect x="76" y="188" width="118" height="13" fill="url(#wa1)" rx="1"/>
+  <rect x="76" y="188" width="118" height="2"  fill="#d89060" opacity="0.35"/>
+  <rect x="76" y="203" width="118" height="12" fill="url(#wb1)" rx="1"/>
+  <rect x="76" y="217" width="118" height="13" fill="url(#wc1)" rx="1"/>
+  <rect x="76" y="217" width="118" height="2"  fill="#d89060" opacity="0.35"/>
+  <rect x="76" y="232" width="118" height="12" fill="url(#wa1)" rx="1"/>
+  <rect x="76" y="246" width="118" height="13" fill="url(#wb1)" rx="1"/>
+  <rect x="76" y="246" width="118" height="2"  fill="#d89060" opacity="0.30"/>
+  <rect x="76" y="261" width="118" height="24" fill="url(#wc1)" rx="1"/>
 
-<!-- ═══ TREES + LANDSCAPING ═══ -->
-<!-- Tree 1 -->
-<rect x="26" y="308" width="10" height="67" fill="#5a3a14" rx="2"/>
-<ellipse cx="31" cy="283" rx="29" ry="32" fill="#3a6830"/>
-<ellipse cx="31" cy="272" rx="23" ry="25" fill="#4a7c3f"/>
-<!-- Tree 2 -->
-<rect x="58" y="318" width="8"  height="57" fill="#5a3a14" rx="2"/>
-<ellipse cx="62" cy="296" rx="22" ry="27" fill="#3e7035"/>
-<ellipse cx="62" cy="286" rx="17" ry="21" fill="#4d8042"/>
-<!-- Shrubs at base of container -->
-<ellipse cx="240" cy="372" rx="22" ry="11" fill="#3a6830"/>
-<ellipse cx="240" cy="365" rx="16" ry="9"  fill="#4a7c3f"/>
-<ellipse cx="300" cy="370" rx="18" ry="10" fill="#3e7035"/>
-<ellipse cx="300" cy="363" rx="13" ry="8"  fill="#4a8042"/>
-<!-- Flower box below window -->
-<rect x="346" y="304" width="92" height="10" fill="#6a3a18" rx="2"/>
-<ellipse cx="362" cy="304" rx="8"  ry="5" fill="#cc4444"/>
-<ellipse cx="382" cy="302" rx="7"  ry="5" fill="#ffe066"/>
-<ellipse cx="400" cy="304" rx="8"  ry="5" fill="#cc4444"/>
-<ellipse cx="420" cy="302" rx="7"  ry="5" fill="#ff99aa"/>
+  <!-- Corner posts on front face -->
+  <rect x="70"  y="185" width="7"  height="100" fill="#1e2e3a"/>
+  <rect x="193" y="185" width="7"  height="100" fill="#1e2e3a"/>
 
-<!-- ═══ ANNOTATIONS ═══ -->
+  <!-- DOOR on front face -->
+  <rect x="108" y="200" width="55" height="85" fill="#0f1e2a" rx="2"/>
+  <rect x="110" y="202" width="51" height="81" fill="#142030" rx="1"/>
+  <rect x="112" y="204" width="22" height="37" fill="#16253a" rx="1"/>
+  <rect x="137" y="204" width="21" height="37" fill="#16253a" rx="1"/>
+  <rect x="112" y="245" width="22" height="34" fill="#16253a" rx="1"/>
+  <rect x="137" y="245" width="21" height="34" fill="#16253a" rx="1"/>
+  <circle cx="133" cy="262" r="4.5" fill="#8a9ba8"/>
+  <circle cx="133" cy="262" r="2"   fill="#607080"/>
+  <rect x="111" y="212" width="7" height="10"  fill="#4a5a65" rx="1"/>
+  <rect x="111" y="252" width="7" height="10"  fill="#4a5a65" rx="1"/>
 
-<!-- 1. Dřevěný obklad -->
-<line x1="270" y1="268" x2="195" y2="168" stroke="#1a2530" stroke-width="1.2"/>
-<circle cx="270" cy="268" r="3" fill="#1a2530"/>
-<rect x="70" y="140" width="178" height="40" rx="6" fill="white" stroke="#e2e0d8" stroke-width="1" filter="url(#fShadow)"/>
-<text x="82" y="158" font-family="DM Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a1917">Dřevěný obklad</text>
-<text x="82" y="171" font-family="DM Mono,monospace" font-size="9.5" fill="#6b6860">modřín / douglaska, impreg.</text>
+  <!-- Window on front face -->
+  <rect x="76" y="198" width="28" height="28"  fill="#0e2035" rx="2"/>
+  <rect x="78" y="200" width="24" height="24"  fill="#1a3a58" rx="1"/>
+  <line x1="89" y1="200" x2="89" y2="224"     stroke="#1e4870" stroke-width="1.5"/>
+  <line x1="78" y1="212" x2="102" y2="212"    stroke="#1e4870" stroke-width="1.5"/>
 
-<!-- 2. Střecha TPO -->
-<line x1="360" y1="210" x2="430" y2="155" stroke="#1a2530" stroke-width="1.2"/>
-<circle cx="360" cy="210" r="3" fill="#1a2530"/>
-<rect x="386" y="128" width="175" height="40" rx="6" fill="white" stroke="#e2e0d8" stroke-width="1" filter="url(#fShadow)"/>
-<text x="398" y="146" font-family="DM Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a1917">Střecha – TPO membrána</text>
-<text x="398" y="159" font-family="DM Mono,monospace" font-size="9.5" fill="#6b6860">rovná, spád 2 %, ochranná vl.</text>
+  <!-- === ROOF ===
+       Top of front face: rect
+       Top of long side: perspective trapezoid going right
+  -->
+  <!-- Roof top face (perspective trapezoid) -->
+  <polygon points="70,185 200,185 500,198 370,198" fill="url(#rooftop1)"/>
+  <!-- Roof front edge -->
+  <rect x="67" y="178" width="140" height="10" fill="url(#roof1)" rx="1"/>
+  <rect x="65" y="184" width="142" height="4"  fill="#1e2e3a"/>
+  <!-- Roof membrane seam (front face top) -->
+  <line x1="67" y1="182" x2="207" y2="182" stroke="#5a7a8e" stroke-width="1" stroke-dasharray="10,6" opacity="0.5"/>
 
-<!-- 3. Zemní násep label on hill -->
-<rect x="540" y="198" width="138" height="34" rx="6" fill="#00000022" stroke="#ffffff33" stroke-width="1"/>
-<text x="552" y="214" font-family="DM Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#f0e8d0">Zemní násep</text>
-<text x="552" y="226" font-family="DM Mono,monospace" font-size="9.5" fill="#c8b888">přirozená tepelná izolace</text>
+  <!-- Roof on long side (slightly visible edge) -->
+  <polygon points="200,185 500,198 500,203 200,190" fill="#2e404e"/>
 
-<!-- 4. Where container enters hill marker -->
-<line x1="452" y1="295" x2="510" y2="252" stroke="#d94040" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
-<circle cx="452" cy="295" r="3" fill="#d94040"/>
-<rect x="505" y="236" width="155" height="32" rx="5" fill="#fdf0f0" stroke="#d9404066" stroke-width="1"/>
-<text x="515" y="250" font-family="DM Sans,Arial,sans-serif" font-size="11" font-weight="600" fill="#d94040">Přechod: volno → násep</text>
-<text x="515" y="262" font-family="DM Mono,monospace" font-size="9" fill="#9a3030">6 m exp. · 6 m zakopaných</text>
+  <!-- === FRONT FACE LEFT EDGE (end cap depth hint) === -->
+  <polygon points="70,185 56,175 56,278 70,285" fill="#1a2a36"/>
 
-<!-- ═══ PROTECTION CALLOUT (top-right) ═══ -->
-<g filter="url(#fShadow)">
-  <rect x="740" y="100" width="228" height="248" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
-</g>
-<rect x="740" y="100" width="228" height="28" rx="8" fill="#1a2530"/>
-<rect x="740" y="114" width="228" height="14" fill="#1a2530"/>
-<text x="754" y="118" font-family="DM Sans,Arial,sans-serif" font-size="11" font-weight="600" fill="white">Ochrana zakopaných stěn</text>
+  <!-- Terrace/step in front -->
+  <rect x="50"  y="282" width="168" height="10" fill="#8a6228" rx="1"/>
+  <rect x="55"  y="278" width="158" height="6"  fill="#a07838" rx="1"/>
 
-<rect x="750" y="138" width="22" height="17" fill="#2a3a45" rx="2"/>
-<text x="778" y="148" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">① Otryskání + epox. základ</text>
-<text x="778" y="158" font-family="DM Mono,monospace" font-size="9" fill="#777">2× epoxidový nátěr</text>
+  <!-- Shrubs -->
+  <ellipse cx="52"  cy="282" rx="18" ry="10" fill="#3a6830"/>
+  <ellipse cx="52"  cy="276" rx="13" ry="8"  fill="#4a7c3f"/>
+  <ellipse cx="232" cy="282" rx="20" ry="11" fill="#3e7035"/>
+  <ellipse cx="232" cy="275" rx="14" ry="9"  fill="#4a8042"/>
+  <!-- Flower box -->
+  <rect x="76" y="278" width="118" height="8" fill="#6a3a18" rx="1"/>
+  <ellipse cx="95"  cy="278" rx="7" ry="5" fill="#cc4444"/>
+  <ellipse cx="115" cy="276" rx="6" ry="5" fill="#ffe066"/>
+  <ellipse cx="135" cy="278" rx="7" ry="5" fill="#cc4444"/>
+  <ellipse cx="155" cy="276" rx="6" ry="5" fill="#ff99aa"/>
+  <ellipse cx="175" cy="278" rx="6" ry="5" fill="#ffe066"/>
 
-<rect x="750" y="164" width="22" height="17" fill="#111" rx="2"/>
-<text x="778" y="174" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">② Bitumenová izolace</text>
-<text x="778" y="184" font-family="DM Mono,monospace" font-size="9" fill="#777">Penetral / Hydrobit, 2–3×</text>
+  <!-- ═══ ANNOTATIONS ═══ -->
 
-<rect x="750" y="190" width="22" height="17" fill="url(#pNop)" rx="2"/>
-<text x="778" y="200" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">③ Nopová fólie</text>
-<text x="778" y="210" font-family="DM Mono,monospace" font-size="9" fill="#777">odvod vody od stěny</text>
+  <!-- Čelní stěna -->
+  <line x1="135" y1="230" x2="44" y2="170" stroke="#1a2530" stroke-width="1.2"/>
+  <circle cx="135" cy="230" r="2.5" fill="#1a2530"/>
+  <rect x="0" y="146" width="94" height="34" rx="5" fill="white" stroke="#e2e0d8" stroke-width="1" filter="url(#fs1)"/>
+  <text x="8" y="162" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#1a1917">Čelní stěna</text>
+  <text x="8" y="173" font-family="DM Mono,monospace" font-size="8.5" fill="#6b6860">dveře + okno</text>
 
-<rect x="750" y="216" width="22" height="17" fill="url(#pGravel)" rx="2"/>
-<text x="778" y="226" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">④ Drenážní kamenivo</text>
-<text x="778" y="236" font-family="DM Mono,monospace" font-size="9" fill="#777">fr. 16–32 mm u stěn</text>
+  <!-- Boční stěna s obkladem -->
+  <line x1="250" y1="230" x2="240" y2="148" stroke="#1a2530" stroke-width="1.2"/>
+  <circle cx="250" cy="230" r="2.5" fill="#1a2530"/>
+  <rect x="166" y="124" width="160" height="34" rx="5" fill="white" stroke="#e2e0d8" stroke-width="1" filter="url(#fs1)"/>
+  <text x="178" y="140" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#1a1917">Boční stěna – obklad</text>
+  <text x="178" y="151" font-family="DM Mono,monospace" font-size="8.5" fill="#6b6860">dřevo / omítka, viditelná</text>
 
-<rect x="750" y="242" width="22" height="17" fill="#c06010" rx="2"/>
-<text x="778" y="252" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">⑤ Drenážní trubka DN100</text>
-<text x="778" y="262" font-family="DM Mono,monospace" font-size="9" fill="#777">perforovaná, u základů</text>
+  <!-- Svah -->
+  <text x="430" y="168" font-family="DM Sans,Arial,sans-serif" font-size="11" font-weight="600" fill="#f0e8d0" text-anchor="middle">Zemní svah</text>
+  <text x="430" y="180" font-family="DM Mono,monospace" font-size="8.5" fill="#c8b888" text-anchor="middle">ukrývá zadní ½ šířky</text>
 
-<rect x="750" y="268" width="22" height="17" fill="#2563a8" rx="2"/>
-<text x="778" y="278" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#333">⑥ Výztužné vzpěry uvnitř</text>
-<text x="778" y="288" font-family="DM Mono,monospace" font-size="9" fill="#777">HEB 120, á 3–4 m</text>
+  <!-- Kde kontejner vstupuje do svahu -->
+  <line x1="332" y1="238" x2="265" y2="358" stroke="#d94040" stroke-width="1" stroke-dasharray="4,3" opacity="0.8"/>
+  <circle cx="332" cy="238" r="2.5" fill="#d94040"/>
+  <rect x="180" y="352" width="158" height="30" rx="5" fill="#fdf0f0" stroke="#d9404066" stroke-width="1"/>
+  <text x="190" y="366" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#d94040">Svah začíná zde</text>
+  <text x="190" y="377" font-family="DM Mono,monospace" font-size="8.5" fill="#9a3030">½ šířky dál = v zemi</text>
 
-<line x1="740" y1="300" x2="660" y2="310" stroke="#1a253055" stroke-width="1" stroke-dasharray="5,3"/>
-
-<!-- Ground level label -->
-<rect x="0" y="367" width="95" height="20" rx="4" fill="#1a1917bb"/>
-<text x="8" y="381" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#d94040">─ ─ terén</text>
-
-<!-- ═══ DIMENSION LABELS ═══ -->
-<!-- Exposed half -->
-<rect x="130" y="385" width="210" height="22" rx="4" fill="#eef5ec" stroke="#4a7c3f55" stroke-width="1"/>
-<text x="148" y="400" font-family="DM Sans,Arial,sans-serif" font-size="11" font-weight="600" fill="#4a7c3f">◀ 6 m – fasáda (volno) ▶</text>
-<!-- Buried half -->
-<rect x="462" y="385" width="198" height="22" rx="4" fill="#fdf5e6" stroke="#c07a1055" stroke-width="1"/>
-<text x="478" y="400" font-family="DM Sans,Arial,sans-serif" font-size="11" font-weight="600" fill="#c07a10">◀ 6 m – zakopaných ▶</text>
-
-<!-- ═══ LEGEND BAR ═══ -->
-<rect x="0" y="462" width="980" height="68" fill="#f7f6f2"/>
-<line x1="0" y1="462" x2="980" y2="462" stroke="#e2e0d8" stroke-width="1"/>
-
-<rect x="28"  y="474" width="16" height="14" fill="#c8884e" rx="2"/>
-<text x="50"  y="485" font-family="DM Sans,Arial,sans-serif" font-size="11" fill="#333">Dřevěný obklad</text>
-
-<rect x="185" y="474" width="16" height="14" fill="#111" rx="2"/>
-<text x="207" y="485" font-family="DM Sans,Arial,sans-serif" font-size="11" fill="#333">Bitumen + epoxy</text>
-
-<rect x="360" y="474" width="16" height="14" fill="url(#pNop)" rx="2"/>
-<text x="382" y="485" font-family="DM Sans,Arial,sans-serif" font-size="11" fill="#333">Nopová fólie</text>
-
-<rect x="500" y="474" width="16" height="14" fill="url(#pGravel)" rx="2"/>
-<text x="522" y="485" font-family="DM Sans,Arial,sans-serif" font-size="11" fill="#333">Drenážní kamenivo fr. 16–32</text>
-
-<rect x="730" y="474" width="16" height="14" fill="#c06010" rx="2"/>
-<text x="752" y="485" font-family="DM Sans,Arial,sans-serif" font-size="11" fill="#333">Drenážní trubka DN100</text>
-
-<text x="28" y="520" font-family="DM Mono,monospace" font-size="10" fill="#aaa">
-  Kontejner 12 × 2,4 × 2,6 m  ·  zasunut z boku do svahu – 6 m skryto, 6 m volně  ·  vstup z čelní strany  ·  Andy approved ✓
-</text>
-</svg>
+  </svg>
 </div>
 
-<p class="footer">ukolnik / Josef Gruzovský · vizualizace-kontejner.html</p>
+<!-- ════════════════════
+     KARTA 2: Půdorys (pohled shora)
+════════════════════ -->
+<div class="card" style="flex:1; min-width:260px">
+  <div class="card-title">PŮDORYS – pohled shora</div>
+  <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hillTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#7a5a1e"/>
+      <stop offset="100%" stop-color="#4a3210"/>
+    </linearGradient>
+    <pattern id="pg2" x="0" y="0" width="14" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="12" fill="#4a7c3f"/>
+      <line x1="2"  y1="12" x2="0"  y2="5"  stroke="#5a9450" stroke-width="1.5"/>
+      <line x1="5"  y1="12" x2="7"  y2="4"  stroke="#3e6b33" stroke-width="1.5"/>
+      <line x1="9"  y1="12" x2="12" y2="6"  stroke="#5a9450" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="pgrav2" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#a8a8a8"/>
+      <circle cx="2.5" cy="2.5" r="1.8" fill="#888"/>
+      <circle cx="7"   cy="6"   r="1.4" fill="#bbb"/>
+      <circle cx="4"   cy="8"   r="1.2" fill="#999"/>
+    </pattern>
+    <pattern id="pnop2" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#1c1c1c"/>
+      <circle cx="3.5" cy="3.5" r="2" fill="#2e2e2e"/>
+      <circle cx="3.5" cy="3.5" r="1" fill="#111"/>
+    </pattern>
+    <filter id="fs2">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0003"/>
+    </filter>
+  </defs>
+
+  <!-- Background: grass + earth -->
+  <rect x="0" y="0" width="320" height="420" fill="url(#pg2)"/>
+
+  <!-- Hill/earth area (right side where container is buried) -->
+  <!-- In top view: the hill is the right half (back half of container width) -->
+  <!-- Container width is 2.4m. Half = 1.2m. In top view, the "buried" side is the bottom half. -->
+  <!-- Container top view: x=80..240, y=80..320 (160px wide, 240px long) -->
+  <!-- Ground/grass: y=0..200 (in front), the hill starts at y=200 going down -->
+
+  <!-- Flat ground (in front of the hill) -->
+  <rect x="0" y="0" width="320" height="240" fill="url(#pg2)"/>
+
+  <!-- Hill (svah) - covers from y=200 downward -->
+  <rect x="0" y="200" width="320" height="220" fill="url(#hillTop)"/>
+  <!-- Hill topsoil edge -->
+  <rect x="0" y="198" width="320" height="16"  fill="#8a6025"/>
+  <!-- Grass strip at hill edge -->
+  <rect x="0" y="190" width="320" height="18"  fill="url(#pg2)"/>
+
+  <!-- ═══ CONTAINER TOP VIEW ═══
+       Container: 12m × 2.4m
+       In this top view: 12m goes vertical (y=60..340), 2.4m goes horizontal (x=100..210)
+       The HILL cuts at y=200 (half of 2.4m ≈ the midline laterally, but here showing length)
+
+       Actually: the container is pushed into the hill from one SIDE (not the end).
+       So in top view:
+       - Container long axis: horizontal (x direction), 12m long
+       - Container is pushed in from the BACK side (right side in top view)
+       - Left side (front of container body): fully visible
+       - Right half (back) = inside hill
+
+       Container: x=50..290 (240px = 12m), y=100..200 (100px = 2.4m)  [horizontal]
+       Left side (exposed long face): y=100 line
+       Right side (inside hill): y=200 line
+       Midpoint width: y=150 - NOT relevant here
+
+       Wait - the user said the container is pushed in from the SIDE (z boku).
+       This means from the side = the hill is to one side (say bottom in top view).
+
+       Container: 12m long going LEFT-RIGHT, 2.4m wide going UP-DOWN
+       Hill is on the BOTTOM half: covers y=150..200 of the container
+       So the exposed portion is y=100..150 (1.2m) + the full length
+       The buried portion is y=150..200 (1.2m) + the full length
+
+       That's: half the WIDTH is buried (1.2m), the other half exposed.
+       The LONG SIDES (both) are fully exposed in length.
+       The BACK LONG FACE (y=200) is inside the hill.
+       The FRONT LONG FACE (y=100) faces outward – this is the main visible face.
+       Both SHORT ENDS (x=50 and x=290) are also visible.
+  -->
+
+  <!-- Grass in front area (above hill line) -->
+  <rect x="0" y="0" width="320" height="200" fill="url(#pg2)"/>
+
+  <!-- Hill re-draw on bottom -->
+  <rect x="0" y="200" width="320" height="220" fill="#6e4e1e"/>
+  <rect x="0" y="198" width="320" height="14"  fill="#8a6025"/>
+  <!-- Topsoil/grass on hill edge -->
+  <rect x="0" y="190" width="320" height="16"  fill="url(#pg2)"/>
+
+  <!-- Drenážní kamenivo strip along back container wall (inside hill) -->
+  <rect x="48" y="194" width="224" height="22" fill="url(#pgrav2)" opacity="0.7"/>
+  <!-- Nopová fólie on back wall -->
+  <rect x="50" y="200" width="220" height="8" fill="url(#pnop2)" opacity="0.9"/>
+
+  <!-- Container footprint -->
+  <!-- Full outline -->
+  <rect x="50" y="95" width="220" height="108" fill="white" stroke="#1a2530" stroke-width="2"/>
+
+  <!-- Interior (light gray) -->
+  <rect x="52" y="97" width="216" height="104" fill="#f0f2f4"/>
+
+  <!-- BURIED HALF (hatching) - back half y=148..203 -->
+  <rect x="50" y="148" width="220" height="55" fill="#d4c8a8" opacity="0.6"/>
+  <!-- Dashed line showing buried boundary -->
+  <line x1="50" y1="150" x2="270" y2="150" stroke="#c07a10" stroke-width="1.5" stroke-dasharray="8,4"/>
+
+  <!-- Walls (thick lines) -->
+  <!-- Front wall (exposed long face, top) -->
+  <rect x="50" y="95" width="220" height="6" fill="#1a2530"/>
+  <!-- Back wall (inside hill, bottom) -->
+  <rect x="50" y="197" width="220" height="6" fill="#1a2530"/>
+  <!-- Left end wall -->
+  <rect x="50" y="95" width="6" height="108" fill="#1a2530"/>
+  <!-- Right end wall -->
+  <rect x="264" y="95" width="6" height="108" fill="#1a2530"/>
+
+  <!-- Internal ribs (vertical in floor plan = cross-wise supports) -->
+  <line x1="130" y1="97" x2="130" y2="201" stroke="#8a9ba8" stroke-width="1" stroke-dasharray="6,3" opacity="0.5"/>
+  <line x1="190" y1="97" x2="190" y2="201" stroke="#8a9ba8" stroke-width="1" stroke-dasharray="6,3" opacity="0.5"/>
+
+  <!-- Door symbol (front wall, left of center) -->
+  <rect x="88" y="91" width="30" height="5" fill="white"/>
+  <line x1="88" y1="91" x2="118" y2="91" stroke="#1a2530" stroke-width="2.5"/>
+  <!-- Door arc hint -->
+  <path d="M 88,91 A 30,30 0 0,1 118,95" fill="none" stroke="#1a2530" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Window symbol (front wall, right of center) -->
+  <rect x="178" y="90" width="40" height="5" fill="#1a3a58"/>
+  <line x1="198" y1="90" x2="198" y2="95" stroke="#1e4870" stroke-width="1"/>
+
+  <!-- Flower box outside front wall -->
+  <rect x="68" y="84" width="184" height="8" fill="#6a3a18" rx="1"/>
+  <ellipse cx="82"  cy="84" rx="6" ry="4" fill="#cc4444"/>
+  <ellipse cx="106" cy="82" rx="5" ry="4" fill="#ffe066"/>
+  <ellipse cx="130" cy="84" rx="6" ry="4" fill="#cc4444"/>
+  <ellipse cx="154" cy="82" rx="5" ry="4" fill="#ff99aa"/>
+  <ellipse cx="178" cy="84" rx="6" ry="4" fill="#ffe066"/>
+  <ellipse cx="202" cy="82" rx="5" ry="4" fill="#cc4444"/>
+  <ellipse cx="226" cy="84" rx="6" ry="4" fill="#ffe066"/>
+
+  <!-- Shrubs at corners -->
+  <ellipse cx="40" cy="100" rx="14" ry="12" fill="#3a6830"/>
+  <ellipse cx="280" cy="100" rx="14" ry="12" fill="#3a6830"/>
+  <ellipse cx="40" cy="200" rx="12" ry="10" fill="#3e7035"/>
+  <ellipse cx="280" cy="200" rx="12" ry="10" fill="#3e7035"/>
+
+  <!-- North arrow hint -->
+  <g transform="translate(285,30)">
+    <circle cx="0" cy="0" r="16" fill="white" opacity="0.8" stroke="#ddd" stroke-width="1"/>
+    <text x="0" y="-4" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#333" text-anchor="middle">S</text>
+    <line x1="0" y1="2" x2="0" y2="12" stroke="#333" stroke-width="1.5"/>
+    <polygon points="0,-14 -4,-4 4,-4" fill="#d94040"/>
+  </g>
+
+  <!-- ═══ ANNOTATIONS ═══ -->
+
+  <!-- Front long face label -->
+  <line x1="160" y1="95" x2="160" y2="60" stroke="#4a7c3f" stroke-width="1.2"/>
+  <rect x="82" y="38" width="158" height="28" rx="5" fill="white" stroke="#4a7c3f55" stroke-width="1" filter="url(#fs2)"/>
+  <text x="94" y="52" font-family="DM Sans,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#4a7c3f">Viditelná boční stěna</text>
+  <text x="94" y="62" font-family="DM Mono,monospace" font-size="8.5" fill="#3a6030">obklad + dveře + okna</text>
+
+  <!-- Hill boundary label -->
+  <line x1="30" y1="150" x2="12" y2="150" stroke="#c07a10" stroke-width="1.2"/>
+  <rect x="0" y="140" width="10" height="22" rx="2" fill="#fdf5e6" stroke="#c07a1055" stroke-width="1"/>
+  <!-- rotated label - put it differently -->
+  <rect x="0" y="280" width="48" height="60" rx="4" fill="#fdf5e6" stroke="#c07a1055" stroke-width="1"/>
+  <text x="6" y="296" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" fill="#c07a10">Zakopaná</text>
+  <text x="6" y="308" font-family="DM Mono,monospace" font-size="8" fill="#9a6010">1,2 m</text>
+  <text x="6" y="320" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#9a6010">v zemi</text>
+  <line x1="48" y1="310" x2="54" y2="310" stroke="#c07a10" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Exposed half label -->
+  <rect x="272" y="100" width="46" height="48" rx="4" fill="#eef5ec" stroke="#4a7c3f55" stroke-width="1"/>
+  <text x="278" y="116" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" fill="#4a7c3f">Volná</text>
+  <text x="278" y="128" font-family="DM Mono,monospace" font-size="8" fill="#3a6030">1,2 m</text>
+  <text x="278" y="140" font-family="DM Sans,Arial,sans-serif" font-size="8" fill="#3a6030">ven</text>
+
+  <!-- Hill label -->
+  <text x="160" y="230" font-family="DM Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#f0e8d0" text-anchor="middle">ZEMNÍ SVAH</text>
+  <text x="160" y="245" font-family="DM Mono,monospace" font-size="9" fill="#c8b888" text-anchor="middle">kontejner zasunut do svahu</text>
+
+  <!-- Drenáž label -->
+  <line x1="160" y1="200" x2="160" y2="265" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="106" y="260" width="108" height="26" rx="4" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+  <text x="118" y="274" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" fill="#333">Bitumen + nopová</text>
+  <text x="118" y="283" font-family="DM Mono,monospace" font-size="8" fill="#666">fólie + drenáž</text>
+
+  <!-- Dimension arrows -->
+  <!-- Width of container: 2.4m -->
+  <line x1="32" y1="95"  x2="32" y2="203" stroke="#1a2530" stroke-width="1"/>
+  <line x1="28" y1="95"  x2="36" y2="95"  stroke="#1a2530" stroke-width="1"/>
+  <line x1="28" y1="203" x2="36" y2="203" stroke="#1a2530" stroke-width="1"/>
+  <text x="28" y="152" font-family="DM Mono,monospace" font-size="8.5" fill="#1a2530" text-anchor="middle" transform="rotate(-90,28,152)">2,4 m šířka</text>
+
+  <!-- Length: 12m -->
+  <line x1="50"  y1="355" x2="270" y2="355" stroke="#1a2530" stroke-width="1"/>
+  <line x1="50"  y1="351" x2="50"  y2="359" stroke="#1a2530" stroke-width="1"/>
+  <line x1="270" y1="351" x2="270" y2="359" stroke="#1a2530" stroke-width="1"/>
+  <text x="160" y="368" font-family="DM Mono,monospace" font-size="9" fill="#1a2530" text-anchor="middle">12 m délka</text>
+
+  <!-- Buried depth: 1.2m -->
+  <line x1="290" y1="148" x2="290" y2="203" stroke="#c07a10" stroke-width="1"/>
+  <line x1="286" y1="148" x2="294" y2="148" stroke="#c07a10" stroke-width="1"/>
+  <line x1="286" y1="203" x2="294" y2="203" stroke="#c07a10" stroke-width="1"/>
+  <text x="304" y="178" font-family="DM Mono,monospace" font-size="8" fill="#c07a10" text-anchor="middle" transform="rotate(-90,304,178)">1,2 m</text>
+
+  <!-- Exposed side: 1.2m -->
+  <line x1="290" y1="95"  x2="290" y2="150" stroke="#4a7c3f" stroke-width="1"/>
+  <line x1="286" y1="95"  x2="294" y2="95"  stroke="#4a7c3f" stroke-width="1"/>
+  <line x1="286" y1="150" x2="294" y2="150" stroke="#4a7c3f" stroke-width="1"/>
+  <text x="305" y="125" font-family="DM Mono,monospace" font-size="8" fill="#4a7c3f" text-anchor="middle" transform="rotate(-90,305,125)">1,2 m</text>
+
+  </svg>
+</div>
+
+</div><!-- /cards -->
+
+<!-- ════════════════════
+     KARTA 3: Ochrana stěn (full width)
+════════════════════ -->
+<div class="card" style="max-width:980px;width:100%">
+  <div class="card-title">OCHRANA ZAKOPANÝCH STĚN – příčný řez</div>
+  <svg viewBox="0 0 980 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="pg3" x="0" y="0" width="14" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="12" fill="#4a7c3f"/>
+      <line x1="2" y1="12" x2="0" y2="5"  stroke="#5a9450" stroke-width="1.5"/>
+      <line x1="6" y1="12" x2="8" y2="4"  stroke="#3e6b33" stroke-width="1.5"/>
+      <line x1="10" y1="12" x2="13" y2="6" stroke="#5a9450" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="pgr3" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#a8a8a8"/>
+      <circle cx="2.5" cy="2.5" r="1.8" fill="#888"/>
+      <circle cx="7"   cy="6"   r="1.4" fill="#bbb"/>
+      <circle cx="4"   cy="8"   r="1.2" fill="#999"/>
+      <circle cx="8.5" cy="2"   r="1"   fill="#ccc"/>
+    </pattern>
+    <pattern id="pnp3" x="0" y="0" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#1c1c1c"/>
+      <circle cx="3.5" cy="3.5" r="2"   fill="#2e2e2e"/>
+      <circle cx="3.5" cy="3.5" r="1"   fill="#111"/>
+    </pattern>
+    <linearGradient id="ge3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#7a5a1e"/>
+      <stop offset="100%" stop-color="#3a220c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cross-section: looking at the container end-on (from the side), shows layers -->
+  <!-- Container interior: center area -->
+  <!-- Container wall, then protection layers, then earth -->
+
+  <!-- Widths (in px, representing real dimensions):
+       Container interior: x=280..580 (300px = ~2.4m)
+       Steel wall: 4px each side
+       Epoxy+bitumen: 6px
+       Nopová fólie: 8px
+       Kamenivo: 24px
+       Earth: rest
+  -->
+
+  <!-- Sky above -->
+  <rect x="0"   y="0"   width="980" height="50"  fill="#dceefa"/>
+  <!-- Grass on top -->
+  <rect x="0"   y="38"  width="980" height="14"   fill="url(#pg3)"/>
+  <!-- Earth (both sides) -->
+  <rect x="0"   y="52"  width="280" height="108"  fill="url(#ge3)"/>
+  <rect x="580" y="52"  width="400" height="108"  fill="url(#ge3)"/>
+  <!-- Container interior -->
+  <rect x="284" y="52"  width="296" height="108"  fill="#e8eef2"/>
+  <line x1="284" y1="52"  x2="580" y2="52"  stroke="#aab" stroke-width="0.5" stroke-dasharray="8,4" opacity="0.5"/>
+
+  <!-- === LEFT SIDE layers (outside left wall) === -->
+  <!-- Steel wall left -->
+  <rect x="280" y="0" width="4" height="160" fill="#2a3a45"/>
+  <!-- Epoxy+bitumen left -->
+  <rect x="270" y="52" width="10" height="108" fill="#111"/>
+  <!-- Nopová fólie left -->
+  <rect x="256" y="52" width="14" height="108" fill="url(#pnp3)"/>
+  <!-- Drenážní kamenivo left -->
+  <rect x="224" y="52" width="32" height="108" fill="url(#pgr3)"/>
+  <!-- Earth left (already drawn above, this just sets boundary) -->
+
+  <!-- === RIGHT SIDE layers === -->
+  <!-- Steel wall right -->
+  <rect x="576" y="0" width="4" height="160" fill="#2a3a45"/>
+  <!-- Epoxy+bitumen right -->
+  <rect x="580" y="52" width="10" height="108" fill="#111"/>
+  <!-- Nopová fólie right -->
+  <rect x="590" y="52" width="14" height="108" fill="url(#pnp3)"/>
+  <!-- Drenážní kamenivo right -->
+  <rect x="604" y="52" width="32" height="108" fill="url(#pgr3)"/>
+
+  <!-- Drainage pipe bottom (both sides) -->
+  <ellipse cx="240" cy="148" rx="12" ry="6" fill="#c06010" opacity="0.85"/>
+  <ellipse cx="620" cy="148" rx="12" ry="6" fill="#c06010" opacity="0.85"/>
+
+  <!-- === LABELS === -->
+  <!-- Interior -->
+  <text x="432" y="32" font-family="DM Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="#1a2530" text-anchor="middle">Interiér kontejneru</text>
+  <line x1="432" y1="36" x2="432" y2="52" stroke="#1a2530" stroke-width="1"/>
+
+  <!-- Left labels (top, above earth line) -->
+  <line x1="274" y1="30" x2="274" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="274" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333" text-anchor="middle">Ocel. stěna</text>
+  <line x1="263" y1="30" x2="263" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="248" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333" text-anchor="middle">Epoxy+bitumen</text>
+  <line x1="249" y1="30" x2="249" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="226" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333" text-anchor="middle">Nopová fólie</text>
+  <line x1="208" y1="30" x2="208" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="192" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333" text-anchor="middle">Kamenivo</text>
+  <line x1="176" y1="30" x2="176" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="100" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#5a3c14" text-anchor="middle">Zemina (svah)</text>
+
+  <!-- Right side labels -->
+  <line x1="578" y1="30" x2="578" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="583" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333">Ocel</text>
+  <line x1="597" y1="30" x2="597" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="601" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333">Bit.</text>
+  <line x1="611" y1="30" x2="611" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="615" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333">Nop.</text>
+  <line x1="636" y1="30" x2="636" y2="52" stroke="#666" stroke-width="1"/>
+  <text x="640" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#333">Kamenivo fr.16-32</text>
+  <text x="840" y="24" font-family="DM Mono,monospace" font-size="8.5" fill="#5a3c14">Zemina</text>
+
+  <!-- Drainage label -->
+  <line x1="240" y1="142" x2="160" y2="130" stroke="#c06010" stroke-width="1"/>
+  <text x="80" y="128" font-family="DM Mono,monospace" font-size="8.5" fill="#c06010">Drenáž. trubka DN100</text>
+
+  <!-- Arrows showing which side is "inside hill" vs "exposed" -->
+  <rect x="0" y="60" width="70" height="20" rx="3" fill="#fdf5e6"/>
+  <text x="6" y="73" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" fill="#c07a10">V zemi →</text>
+  <rect x="912" y="60" width="68" height="20" rx="3" fill="#fdf5e6"/>
+  <text x="918" y="73" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" fill="#c07a10">← V zemi</text>
+
+  </svg>
+</div>
+
+<p class="footer">ukolnik / Josef Gruzovský · vizualizace-kontejner.html · kontejner zasunut z boku do svahu – polovina šířky (1,2 m) v zemi</p>
 </body>
 </html>
