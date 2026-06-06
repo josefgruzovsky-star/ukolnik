@@ -686,6 +686,26 @@ document.addEventListener('keydown', e => {
 
 // ─── INIT ─────────────────────────────────────────────
 load();
+
+(function addFacadeTask() {
+  const title = 'Zajistit cenovou nabídku fasády (bez zateplení)';
+  if (!tasks.some(t => t.title === title)) {
+    const due = fmtDate(addDays(new Date(), 14));
+    tasks.unshift({
+      id: nextId(),
+      title,
+      pri: 'amber',
+      cat: 'Ostatní',
+      date: due,
+      time: '',
+      note: 'Odh. cena: 80 000–115 000 Kč bez DPH | plocha fasády ~131 m² | systém: penetrace YTONG + základní vrstva + šlechtěná omítka 2mm + nátěr Noesal | vláknitý obkl štítů ~18 m²',
+      done: false,
+      gcalId: null
+    });
+    save();
+  }
+})();
+
 render();
 </script>
 </body>
