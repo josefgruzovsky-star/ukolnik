@@ -706,6 +706,25 @@ load();
   }
 })();
 
+(function addDlazbTask() {
+  const title = 'Zajistit cenovou nabídku dlažby okolo domu';
+  if (!tasks.some(t => t.title === title)) {
+    const due = fmtDate(addDays(new Date(), 14));
+    tasks.unshift({
+      id: nextId(),
+      title,
+      pri: 'amber',
+      cat: 'Ostatní',
+      date: due,
+      time: '',
+      note: 'Odh. cena: 51 000–82 000 Kč bez DPH | plocha ~85 m² (3 strany, bez zadu) | 1. vrstva hrubého kamene hotova ✓ | zbývá: pískové lůžko + zámková dlažba 6–8 cm + obrubníky ~55 bm + fugování | vjezd: 8 cm tl., chodníky: 6 cm tl.',
+      done: false,
+      gcalId: null
+    });
+    save();
+  }
+})();
+
 render();
 </script>
 </body>
